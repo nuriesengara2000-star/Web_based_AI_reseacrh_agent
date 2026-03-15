@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AI Research Agent</p>
+        <h1>Search, read, compare, and turn sources into a clean report.</h1>
+        <p class="subtext">Type a topic, watch the pipeline run live, and get a structured report with sources.</p>
+      </div>
+    </header>
+
+    <section class="panel control-panel">
+      <form id="research-form">
+        <label for="topic">Research topic</label>
+        <div class="input-row">
+          <input id="topic" name="topic" type="text" placeholder="e.g. Quantum computing in healthcare" required minlength="3" />
+          <button type="submit" id="run-btn">Run research</button>
+        </div>
+      </form>
+      <div class="button-row">
+        <button id="download-btn" class="secondary" disabled>Download Markdown</button>
+        <button id="clear-btn" class="ghost" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Live pipeline</h2>
+          <span id="status-badge" class="badge idle">Idle</span>
+        </div>
+        <ol id="timeline" class="timeline"></ol>
+      </div>
+
+      <div class="panel">
+        <h2>Search queries</h2>
+        <ul id="queries" class="chips"></ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Structured output</h2>
+        <div id="summary" class="stack empty-state">Run a topic to see introduction, sections, and conclusion.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Sources used</h2>
+        <div id="sources" class="stack empty-state">Sources will appear here after the search starts.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Markdown report</h2>
+        <span id="word-count" class="muted"></span>
+      </div>
+      <pre id="report-box" class="report-box">No report yet.</pre>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
